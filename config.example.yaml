@@ -1,0 +1,58 @@
+server:
+  host: "0.0.0.0"
+  port: 9090
+  dashboard_port: 9091
+  log_level: "INFO"
+
+backends:
+  - name: "openai-gpt4"
+    type: "openai"
+    base_url: "https://api.openai.com"
+    api_key: "sk-xxx"
+    models: ["gpt-4", "gpt-4o", "gpt-3.5-turbo"]
+    weight: 5
+    timeout: 60
+    max_retries: 2
+
+  - name: "deepseek"
+    type: "openai"
+    base_url: "https://api.deepseek.com"
+    api_key: "sk-xxx"
+    models: ["deepseek-chat", "deepseek-coder"]
+    weight: 3
+    timeout: 60
+
+  - name: "claude"
+    type: "claude"
+    api_key: "sk-ant-xxx"
+    models: ["claude-3-opus", "claude-3-sonnet"]
+    weight: 3
+    timeout: 60
+
+  - name: "gemini"
+    type: "gemini"
+    api_key: "AIzaXXX"
+    models: ["gemini-pro", "gemini-1.5-pro"]
+    weight: 2
+    timeout: 60
+
+  - name: "ollama-local"
+    type: "ollama"
+    base_url: "http://localhost:11434"
+    models: ["llama3", "codellama", "mistral"]
+    weight: 1
+    timeout: 120
+
+routing:
+  strategy: "weighted"  # round-robin, random, weighted
+  fallback: true        # Auto failover on backend failure
+  health_check_interval: 30
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 60
+  requests_per_hour: 1000
+
+stats:
+  enabled: true
+  retention_hours: 24

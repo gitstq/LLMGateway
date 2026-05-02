@@ -1,0 +1,5 @@
+# LLMGateway - Lightweight Multi-Backend LLM Unified API Gateway
+# Core functionality uses only Python standard library (zero dependencies).
+# PyYAML is optional - a built-in YAML parser is used as fallback.
+
+PyYAML>=5.0  # Optional: for better YAML parsing
